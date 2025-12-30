@@ -3,8 +3,7 @@ import java.io.FileInputStream
 
 plugins {
     alias(libs.plugins.android.application)
-    // Add the Google services Gradle plugin
-    id("com.google.gms.google-services")
+    id("com.google.gms.google-services") // Penting untuk Firebase
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
@@ -22,7 +21,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Ambil data dari local.properties
+        // Konfigurasi BuildConfig untuk API Key
         val properties = Properties().apply {
             val propertiesFile = rootProject.file("local.properties")
             if (propertiesFile.exists()) {
@@ -30,7 +29,6 @@ android {
             }
         }
 
-        // Daftarkan ke BuildConfig
         buildConfigField("String", "CLOUDINARY_CLOUD_NAME", "\"${properties.getProperty("CLOUDINARY_CLOUD_NAME")}\"")
         buildConfigField("String", "CLOUDINARY_API_KEY", "\"${properties.getProperty("CLOUDINARY_API_KEY")}\"")
         buildConfigField("String", "CLOUDINARY_API_SECRET", "\"${properties.getProperty("CLOUDINARY_API_SECRET")}\"")
@@ -54,12 +52,12 @@ android {
     }
     buildFeatures {
         compose = true
-        viewBinding = true
         buildConfig = true
     }
 }
 
 dependencies {
+    // --- ANDROIDX & COMPOSE ---
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -68,10 +66,26 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-//    implementation(libs.firebase.auth.common)
-    implementation(libs.firebase.firestore.ktx)
-    implementation(libs.androidx.recyclerview)
-    implementation(libs.androidx.cardview)
+    implementation("androidx.navigation:navigation-compose:2.8.5") // Versi terbaru stabil
+    implementation("androidx.compose.material:material-icons-extended")
+
+    // --- FIREBASE (SOLUSI ERROR: Gunakan BOM tanpa -ktx) ---
+    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-storage")
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.android.gms:play-services-auth")
+
+    // --- IMAGE LOADING ---
+    implementation("io.coil-kt:coil-compose:2.5.0")
+
+    // --- UI COMPONENTS ---
+    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
+
+    // --- TESTING ---
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -79,16 +93,4 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-    implementation("androidx.appcompat:appcompat:1.7.1")
-    implementation("androidx.activity:activity-ktx:1.12.1")
-    implementation("androidx.fragment:fragment-ktx:1.8.9")
-    implementation (platform("com.google.firebase:firebase-bom:34.7.0"))
-    implementation ("com.google.firebase:firebase-auth")
-    implementation ("com.google.firebase:firebase-firestore")
-    implementation ("com.google.android.gms:play-services-auth") // Google Sign-In
-    implementation("com.google.firebase:firebase-analytics")
-    implementation("com.google.android.material:material:1.11.0")
-    implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
-    implementation("com.cloudinary:cloudinary-android:3.1.2")
-    implementation("com.github.bumptech.glide:glide:5.0.5")
 }

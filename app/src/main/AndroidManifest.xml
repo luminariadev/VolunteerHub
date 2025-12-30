@@ -16,68 +16,15 @@
         android:theme="@style/Theme.VolunteerHub"
         android:enableOnBackInvokedCallback="true">
 
-        <!-- AUTH (ENTRY POINT) -->
         <activity
-            android:name=".auth.AuthActivity"
+            android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            android:theme="@style/Theme.VolunteerHub">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- VOLUNTEER -->
-        <activity
-            android:name=".ui.volunteer.VolunteerDashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.volunteer.VolunteerEventListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.volunteer.JoinedEventActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.volunteer.EventDetailActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.volunteer.VolunteerProfileActivity"
-            android:exported="false" />
-
-        <!-- ORGANIZATION -->
-        <activity
-            android:name=".ui.organization.OrgDashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.organization.EventListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.organization.AddEventActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.organization.EditEventActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.organization.EventParticipantsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.organization.OrgProfileActivity"
-            android:exported="false" />
-
-        <!-- OPTIONAL / REMOVE IF UNUSED -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            tools:ignore="UnusedAttribute" />
 
     </application>
 
